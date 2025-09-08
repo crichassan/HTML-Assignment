@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Boxicons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <form id="registrationForm" action="#">
+      <h1>Registration</h1>
+
+      <div class="input-box">
+        <div class="input-field">
+          <input type="text" id="fullname" placeholder="Full name" required />
+          <i class='bx bxs-user'></i>
+          <span class="error"></span>
+        </div>
+        <div class="input-field">
+          <input type="text" id="username" placeholder="Username" required />
+          <i class='bx bxs-user'></i>
+          <span class="error"></span>
+        </div>
+        <div class="input-field">
+          <input type="email" id="email" placeholder="Email" required />
+          <i class='bx bxs-envelope'></i>
+          <span class="error"></span>
+        </div>
+        <div class="input-field">
+          <input type="tel" id="phone" placeholder="Phone Number" maxlength="10" required />
+          <i class='bx bxs-phone'></i>
+          <span class="error"></span>
+        </div>
+        <div class="input-field">
+          <input type="password" id="password" placeholder="Password" required />
+          <i class='bx bxs-lock-alt'></i>
+          <span class="error"></span>
+        </div>
+        <div class="input-field">
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+          <i class='bx bxs-lock-alt'></i>
+          <span class="error"></span>
+        </div>
+      </div>
+
+      <label>
+        <input type="checkbox" required />
+        I hereby declare that the above information provided is true and correct
+      </label>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </div>
+
+  <!--  JavaScript Validation -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("registrationForm");
+      const fullname = document.getElementById("fullname");
+      const username = document.getElementById("username");
+      const email = document.getElementById("email");
+      const phone = document.getElementById("phone");
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirmPassword");
+    
+      function showError(input, message) {
+        const errorSpan = input.parentElement.querySelector(".error");
+        errorSpan.textContent = message;
+      }
+    
+      function clearError(input) {
+        const errorSpan = input.parentElement.querySelector(".error");
+        errorSpan.textContent = "";
+      }
+    
+      // Validation functions for each field
+      function validateFullname() {
+        const regex = /^[A-Za-z\s]+$/;
+        if (!regex.test(fullname.value)) {
+          showError(fullname, "Name should contain letters only.");
+          return false;
+        }
+        clearError(fullname);
+        return true;
+      }
+    
+      function validateUsername() {
+        const regex = /^[A-Za-z0-9_]{3,}$/;
+        if (!regex.test(username.value)) {
+          showError(username, "Username must be 3+ characters.");
+          return false;
+        }
+        clearError(username);
+        return true;
+      }
+    
+      function validateEmail() {
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!regex.test(email.value)) {
+          showError(email, "Enter a valid email address.");
+          return false;
+        }
+        clearError(email);
+        return true;
+      }
+    
+      function validatePhone() {
+        if (!/^\d{10}$/.test(phone.value)) {
+          showError(phone, "Phone must be 10 digits.");
+          return false;
+        }
+        clearError(phone);
+        return true;
+      }
+    
+      function validatePassword() {
+          const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+          if (!regex.test(password.value)) {
+          showError(password, "Password must include uppercase, number & special character.");
+          return false;
+         }
+  clearError(password);
+  return true;
+}
+
+    
+      function validateConfirmPassword() {
+        if (confirmPassword.value !== password.value) {
+          showError(confirmPassword, "Passwords do not match.");
+          return false;
+        }
+        clearError(confirmPassword);
+        return true;
+      }
+    
+      // Attach real-time validation
+      fullname.addEventListener("input", validateFullname);
+      username.addEventListener("input", validateUsername);
+      email.addEventListener("input", validateEmail);
+      phone.addEventListener("input", validatePhone);
+      password.addEventListener("input", validatePassword);
+      confirmPassword.addEventListener("input", validateConfirmPassword);
+    
+      // Final check on submit
+      form.addEventListener("submit", (e) => {
+        let valid = true;
+        if (!validateFullname()) valid = false;
+        if (!validateUsername()) valid = false;
+        if (!validateEmail()) valid = false;
+        if (!validatePhone()) valid = false;
+        if (!validatePassword()) valid = false;
+        if (!validateConfirmPassword()) valid = false;
+    
+        if (!valid) {
+          e.preventDefault();
+          alert("Please fix the errors before submitting.");
+        }
+      });
+    });
+    </script>
+    
+</body>
+</html>
